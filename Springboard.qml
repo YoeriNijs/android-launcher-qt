@@ -533,6 +533,9 @@ LauncherPage {
                         case mainView.searchMode.MetaGer:
                             Qt.openUrlExternally("https://metager.de/meta/meta.ger3?eingabe=" + message + "&ref=hellovolla")
                             break
+                        case mainView.searchMode.Qwant:
+                            Qt.openUrlExternally("https://www.qwant.com/?q=" + message + "&ref=hellovolla")
+                            break
                         case mainView.searchMode.Custom:
                             Qt.openUrlExternally(mainView.searchEngineUrl + message)
                             break

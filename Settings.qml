@@ -1131,6 +1131,15 @@ LauncherPage {
                         object.activeCheckbox = true
                         searchSettingsItemColumn.checkboxes.push(object)
 
+                        component = Qt.createComponent("/Checkbox.qml", searchSettingsItemColumn)
+                        properties["actionId"] = "qwant"
+                        properties["text"] = qsTr("Qwant")
+                        properties["checked"] = mainView.getSearchMode() === mainView.searchMode.Qwant
+                        properties["accentColor"] = mainView.accentColor
+                        object = component.createObject(searchSettingsItemColumn, properties)
+                        object.activeCheckbox = true
+                        searchSettingsItemColumn.checkboxes.push(object)
+
                         if (mainView.searchEngineName !== undefined && mainView.searchEngineName.length > 0) {
                             component = Qt.createComponent("/Checkbox.qml", designSettingsItemColumn)
                             properties["actionId"] = "custom"
